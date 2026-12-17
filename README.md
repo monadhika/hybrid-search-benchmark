@@ -67,7 +67,7 @@ Main findings:
 - All three signals together tie the learned ranker for the best result: +0.8 over single-pass BM25 + bge (0.1 to 1.5), with weights of about 0.2 / 0.4 / 0.4.
 - 4.78 million token vectors (111 per product): 1,166 MB at fp16, against 63 MB for one bge vector per product.
 
-Full results: [`results/late_interaction.json`](results/late_interaction.json) and [`results/late_interaction_stats.json`](results/late_interaction_stats.json).
+Full results: [`results/late_interaction.json`](results/late_interaction.json) and [`results/late_interaction_stats.json`](results/late_interaction_stats.json). Article: [Late interaction vs hybrid search: does ColBERT replace BM25 + embeddings?](https://infersense-labs.ai/blog/late-interaction-vs-hybrid-search/)
 
 ## Run it
 
