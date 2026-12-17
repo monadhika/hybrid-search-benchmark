@@ -43,11 +43,16 @@ def is_named(tok):
     return tok not in words and tok.rstrip("s") not in words and tok in name_tokens
 
 
+ATTR = (r"\b(white|black|gray|grey|blue|green|red|pink|gold|silver|brown|beige|navy|yellow|orange|purple|teal|brass|bronze"
+        r"|walnut|oak|cream|ivory|wood|wooden|metal|glass|marble|velvet|leather|linen|rattan|wicker|ceramic|cotton|wool"
+        r"|steel|iron|acrylic|teak|bamboo|jute|plastic|fabric|upholstered|faux|king|queen|twin|full|small|large|tall"
+        r"|round|square|rectangular|oval|\d+)\b")
 SLICES = {
     "Named products and brands": lambda s: any(is_named(t) for t in s.lower().split()),
     "Numbers and sizes": lambda s: bool(re.search(r"\d", s)),
     "Short (1–2 words)": lambda s: len(s.split()) <= 2,
     "Long (5+ words)": lambda s: len(s.split()) >= 5,
+    "Attributes (colour, material, size)": lambda s: bool(re.search(ATTR, s.lower())),
 }
 slice_of = {name: [qid for qid in qids if f(qtext[qid])] for name, f in SLICES.items()}
 qtype = {}
@@ -62,8 +67,12 @@ retr = bm25s.BM25()
 retr.index(bm25s.tokenize(corpus, stopwords="en", stemmer=stemmer, show_progress=False), show_progress=False)
 qtok = bm25s.tokenize([qtext[i] for i in qids], stopwords="en", stemmer=stemmer, return_ids=False, show_progress=False)
 BM = {qid: retr.get_scores(toks) for qid, toks in zip(qids, qtok)}
-QE, DE = np.load(BENCH / f"q_{TAG}.npy"), np.load(BENCH / f"d_{TAG}.npy")
-VE = {qid: DE @ QE[i] for i, qid in enumerate(qids)}
+if (BENCH / f"scores_{TAG}.npy").exists():  # late-interaction leg: precomputed (queries x products) MaxSim scores
+    _S = np.load(BENCH / f"scores_{TAG}.npy")
+    VE = {qid: _S[i] for i, qid in enumerate(qids)}
+else:
+    QE, DE = np.load(BENCH / f"q_{TAG}.npy"), np.load(BENCH / f"d_{TAG}.npy")
+    VE = {qid: DE @ QE[i] for i, qid in enumerate(qids)}
 
 
 def topk(scores, k=K):

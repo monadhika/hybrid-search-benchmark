@@ -5,3 +5,4 @@ sentence-transformers
 bm25s
 PyStemmer
 scikit-learn
+pylate  # late interaction (ColBERT) leg only; needs Python 3.10+

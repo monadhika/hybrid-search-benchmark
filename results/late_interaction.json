@@ -1,0 +1,935 @@
+{
+ "colbert": "GTE-ModernColBERT-v1",
+ "slice_sizes": {
+  "All queries": 480,
+  "Named products and brands": 121,
+  "Numbers and sizes": 44,
+  "Short (1–2 words)": 132,
+  "Long (5+ words)": 80,
+  "Attributes (colour, material, size)": 144
+ },
+ "ndcg@10": {
+  "BM25 only": {
+   "All queries": 0.689,
+   "Named products and brands": 0.772,
+   "Numbers and sizes": 0.594,
+   "Short (1–2 words)": 0.759,
+   "Long (5+ words)": 0.651,
+   "Attributes (colour, material, size)": 0.597
+  },
+  "bge-base (single vector)": {
+   "All queries": 0.712,
+   "Named products and brands": 0.79,
+   "Numbers and sizes": 0.671,
+   "Short (1–2 words)": 0.775,
+   "Long (5+ words)": 0.694,
+   "Attributes (colour, material, size)": 0.645
+  },
+  "ColBERT only": {
+   "All queries": 0.735,
+   "Named products and brands": 0.822,
+   "Numbers and sizes": 0.721,
+   "Short (1–2 words)": 0.788,
+   "Long (5+ words)": 0.713,
+   "Attributes (colour, material, size)": 0.649
+  },
+  "Hybrid BM25 + bge: RRF": {
+   "All queries": 0.736,
+   "Named products and brands": 0.819,
+   "Numbers and sizes": 0.692,
+   "Short (1–2 words)": 0.788,
+   "Long (5+ words)": 0.711,
+   "Attributes (colour, material, size)": 0.655
+  },
+  "Hybrid BM25 + bge: single-pass": {
+   "All queries": 0.741,
+   "Named products and brands": 0.826,
+   "Numbers and sizes": 0.71,
+   "Short (1–2 words)": 0.79,
+   "Long (5+ words)": 0.718,
+   "Attributes (colour, material, size)": 0.674
+  },
+  "Hybrid BM25 + bge: learned ranker": {
+   "All queries": 0.748,
+   "Named products and brands": 0.822,
+   "Numbers and sizes": 0.722,
+   "Short (1–2 words)": 0.786,
+   "Long (5+ words)": 0.708,
+   "Attributes (colour, material, size)": 0.669
+  },
+  "Hybrid BM25 + ColBERT: RRF": {
+   "All queries": 0.731,
+   "Named products and brands": 0.818,
+   "Numbers and sizes": 0.704,
+   "Short (1–2 words)": 0.788,
+   "Long (5+ words)": 0.705,
+   "Attributes (colour, material, size)": 0.644
+  },
+  "Hybrid BM25 + ColBERT: single-pass": {
+   "All queries": 0.736,
+   "Named products and brands": 0.817,
+   "Numbers and sizes": 0.716,
+   "Short (1–2 words)": 0.788,
+   "Long (5+ words)": 0.699,
+   "Attributes (colour, material, size)": 0.649
+  },
+  "ColBERT reranks BM25 + bge candidates": {
+   "All queries": 0.737,
+   "Named products and brands": 0.824,
+   "Numbers and sizes": 0.728,
+   "Short (1–2 words)": 0.793,
+   "Long (5+ words)": 0.716,
+   "Attributes (colour, material, size)": 0.652
+  },
+  "Three-way: BM25 + bge + ColBERT": {
+   "All queries": 0.749,
+   "Named products and brands": 0.829,
+   "Numbers and sizes": 0.743,
+   "Short (1–2 words)": 0.792,
+   "Long (5+ words)": 0.733,
+   "Attributes (colour, material, size)": 0.678
+  }
+ },
+ "paired_bootstrap": {
+  "ColBERT only − bge-base (single vector)": {
+   "All queries": {
+    "delta_pts": 2.28,
+    "ci95": [
+     1.05,
+     3.47
+    ],
+    "wins": 98,
+    "losses": 60
+   },
+   "Named products and brands": {
+    "delta_pts": 3.15,
+    "ci95": [
+     0.8,
+     5.6
+    ],
+    "wins": 27,
+    "losses": 14
+   },
+   "Numbers and sizes": {
+    "delta_pts": 5.01,
+    "ci95": [
+     -0.01,
+     10.07
+    ],
+    "wins": 14,
+    "losses": 6
+   },
+   "Short (1–2 words)": {
+    "delta_pts": 1.33,
+    "ci95": [
+     -0.59,
+     3.4
+    ],
+    "wins": 15,
+    "losses": 16
+   },
+   "Long (5+ words)": {
+    "delta_pts": 1.85,
+    "ci95": [
+     -1.11,
+     4.87
+    ],
+    "wins": 18,
+    "losses": 11
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": 0.4,
+    "ci95": [
+     -1.98,
+     2.77
+    ],
+    "wins": 28,
+    "losses": 26
+   }
+  },
+  "ColBERT only − BM25 only": {
+   "All queries": {
+    "delta_pts": 4.56,
+    "ci95": [
+     2.98,
+     6.18
+    ],
+    "wins": 120,
+    "losses": 58
+   },
+   "Named products and brands": {
+    "delta_pts": 4.97,
+    "ci95": [
+     2.22,
+     7.91
+    ],
+    "wins": 27,
+    "losses": 7
+   },
+   "Numbers and sizes": {
+    "delta_pts": 12.73,
+    "ci95": [
+     6.46,
+     19.61
+    ],
+    "wins": 19,
+    "losses": 3
+   },
+   "Short (1–2 words)": {
+    "delta_pts": 2.91,
+    "ci95": [
+     -0.11,
+     5.92
+    ],
+    "wins": 26,
+    "losses": 11
+   },
+   "Long (5+ words)": {
+    "delta_pts": 6.19,
+    "ci95": [
+     2.96,
+     9.56
+    ],
+    "wins": 23,
+    "losses": 7
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": 5.18,
+    "ci95": [
+     1.77,
+     8.45
+    ],
+    "wins": 40,
+    "losses": 20
+   }
+  },
+  "ColBERT only − Hybrid BM25 + bge: RRF": {
+   "All queries": {
+    "delta_pts": -0.15,
+    "ci95": [
+     -1.36,
+     1.04
+    ],
+    "wins": 77,
+    "losses": 69
+   },
+   "Named products and brands": {
+    "delta_pts": 0.26,
+    "ci95": [
+     -2.18,
+     2.6
+    ],
+    "wins": 20,
+    "losses": 14
+   },
+   "Numbers and sizes": {
+    "delta_pts": 2.92,
+    "ci95": [
+     -2.11,
+     7.91
+    ],
+    "wins": 13,
+    "losses": 8
+   },
+   "Short (1–2 words)": {
+    "delta_pts": -0.0,
+    "ci95": [
+     -1.89,
+     1.82
+    ],
+    "wins": 18,
+    "losses": 14
+   },
+   "Long (5+ words)": {
+    "delta_pts": 0.16,
+    "ci95": [
+     -2.74,
+     2.99
+    ],
+    "wins": 10,
+    "losses": 9
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": -0.61,
+    "ci95": [
+     -3.08,
+     1.79
+    ],
+    "wins": 26,
+    "losses": 28
+   }
+  },
+  "ColBERT only − Hybrid BM25 + bge: single-pass": {
+   "All queries": {
+    "delta_pts": -0.62,
+    "ci95": [
+     -1.74,
+     0.49
+    ],
+    "wins": 69,
+    "losses": 71
+   },
+   "Named products and brands": {
+    "delta_pts": -0.45,
+    "ci95": [
+     -2.66,
+     1.71
+    ],
+    "wins": 20,
+    "losses": 15
+   },
+   "Numbers and sizes": {
+    "delta_pts": 1.11,
+    "ci95": [
+     -3.42,
+     5.76
+    ],
+    "wins": 8,
+    "losses": 7
+   },
+   "Short (1–2 words)": {
+    "delta_pts": -0.14,
+    "ci95": [
+     -1.94,
+     1.59
+    ],
+    "wins": 14,
+    "losses": 14
+   },
+   "Long (5+ words)": {
+    "delta_pts": -0.58,
+    "ci95": [
+     -3.57,
+     2.19
+    ],
+    "wins": 12,
+    "losses": 11
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": -2.43,
+    "ci95": [
+     -4.87,
+     -0.13
+    ],
+    "wins": 19,
+    "losses": 31
+   }
+  },
+  "Hybrid BM25 + ColBERT: single-pass − ColBERT only": {
+   "All queries": {
+    "delta_pts": 0.14,
+    "ci95": [
+     -0.53,
+     0.79
+    ],
+    "wins": 28,
+    "losses": 30
+   },
+   "Named products and brands": {
+    "delta_pts": -0.51,
+    "ci95": [
+     -1.63,
+     0.53
+    ],
+    "wins": 3,
+    "losses": 6
+   },
+   "Numbers and sizes": {
+    "delta_pts": -0.54,
+    "ci95": [
+     -2.59,
+     1.58
+    ],
+    "wins": 2,
+    "losses": 6
+   },
+   "Short (1–2 words)": {
+    "delta_pts": 0.01,
+    "ci95": [
+     -0.98,
+     0.98
+    ],
+    "wins": 5,
+    "losses": 6
+   },
+   "Long (5+ words)": {
+    "delta_pts": -1.38,
+    "ci95": [
+     -3.01,
+     0.13
+    ],
+    "wins": 3,
+    "losses": 7
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": -0.01,
+    "ci95": [
+     -1.26,
+     1.21
+    ],
+    "wins": 7,
+    "losses": 11
+   }
+  },
+  "Hybrid BM25 + ColBERT: RRF − ColBERT only": {
+   "All queries": {
+    "delta_pts": -0.32,
+    "ci95": [
+     -1.27,
+     0.65
+    ],
+    "wins": 49,
+    "losses": 60
+   },
+   "Named products and brands": {
+    "delta_pts": -0.36,
+    "ci95": [
+     -2.02,
+     1.35
+    ],
+    "wins": 10,
+    "losses": 12
+   },
+   "Numbers and sizes": {
+    "delta_pts": -1.7,
+    "ci95": [
+     -5.14,
+     1.52
+    ],
+    "wins": 7,
+    "losses": 10
+   },
+   "Short (1–2 words)": {
+    "delta_pts": -0.03,
+    "ci95": [
+     -1.57,
+     1.52
+    ],
+    "wins": 11,
+    "losses": 12
+   },
+   "Long (5+ words)": {
+    "delta_pts": -0.8,
+    "ci95": [
+     -2.85,
+     1.27
+    ],
+    "wins": 7,
+    "losses": 10
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": -0.51,
+    "ci95": [
+     -2.43,
+     1.4
+    ],
+    "wins": 16,
+    "losses": 21
+   }
+  },
+  "Hybrid BM25 + ColBERT: single-pass − Hybrid BM25 + bge: single-pass": {
+   "All queries": {
+    "delta_pts": -0.48,
+    "ci95": [
+     -1.53,
+     0.55
+    ],
+    "wins": 56,
+    "losses": 61
+   },
+   "Named products and brands": {
+    "delta_pts": -0.96,
+    "ci95": [
+     -2.94,
+     0.92
+    ],
+    "wins": 14,
+    "losses": 14
+   },
+   "Numbers and sizes": {
+    "delta_pts": 0.58,
+    "ci95": [
+     -3.88,
+     4.96
+    ],
+    "wins": 7,
+    "losses": 5
+   },
+   "Short (1–2 words)": {
+    "delta_pts": -0.13,
+    "ci95": [
+     -1.64,
+     1.33
+    ],
+    "wins": 12,
+    "losses": 15
+   },
+   "Long (5+ words)": {
+    "delta_pts": -1.97,
+    "ci95": [
+     -4.72,
+     0.52
+    ],
+    "wins": 6,
+    "losses": 8
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": -2.44,
+    "ci95": [
+     -4.64,
+     -0.3
+    ],
+    "wins": 14,
+    "losses": 26
+   }
+  },
+  "ColBERT reranks BM25 + bge candidates − Hybrid BM25 + bge: single-pass": {
+   "All queries": {
+    "delta_pts": -0.4,
+    "ci95": [
+     -1.49,
+     0.7
+    ],
+    "wins": 67,
+    "losses": 67
+   },
+   "Named products and brands": {
+    "delta_pts": -0.25,
+    "ci95": [
+     -2.4,
+     1.83
+    ],
+    "wins": 20,
+    "losses": 14
+   },
+   "Numbers and sizes": {
+    "delta_pts": 1.79,
+    "ci95": [
+     -2.65,
+     6.36
+    ],
+    "wins": 9,
+    "losses": 7
+   },
+   "Short (1–2 words)": {
+    "delta_pts": 0.3,
+    "ci95": [
+     -1.48,
+     2.1
+    ],
+    "wins": 13,
+    "losses": 11
+   },
+   "Long (5+ words)": {
+    "delta_pts": -0.19,
+    "ci95": [
+     -3.16,
+     2.57
+    ],
+    "wins": 11,
+    "losses": 11
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": -2.19,
+    "ci95": [
+     -4.64,
+     0.11
+    ],
+    "wins": 19,
+    "losses": 31
+   }
+  },
+  "Three-way: BM25 + bge + ColBERT − Hybrid BM25 + bge: single-pass": {
+   "All queries": {
+    "delta_pts": 0.77,
+    "ci95": [
+     0.07,
+     1.48
+    ],
+    "wins": 43,
+    "losses": 28
+   },
+   "Named products and brands": {
+    "delta_pts": 0.26,
+    "ci95": [
+     -0.95,
+     1.45
+    ],
+    "wins": 9,
+    "losses": 7
+   },
+   "Numbers and sizes": {
+    "delta_pts": 3.32,
+    "ci95": [
+     0.73,
+     6.28
+    ],
+    "wins": 8,
+    "losses": 1
+   },
+   "Short (1–2 words)": {
+    "delta_pts": 0.19,
+    "ci95": [
+     -1.19,
+     1.46
+    ],
+    "wins": 8,
+    "losses": 9
+   },
+   "Long (5+ words)": {
+    "delta_pts": 1.45,
+    "ci95": [
+     -0.16,
+     3.09
+    ],
+    "wins": 10,
+    "losses": 4
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": 0.41,
+    "ci95": [
+     -1.17,
+     1.96
+    ],
+    "wins": 17,
+    "losses": 11
+   }
+  },
+  "Three-way: BM25 + bge + ColBERT − Hybrid BM25 + ColBERT: single-pass": {
+   "All queries": {
+    "delta_pts": 1.26,
+    "ci95": [
+     0.5,
+     2.0
+    ],
+    "wins": 43,
+    "losses": 23
+   },
+   "Named products and brands": {
+    "delta_pts": 1.22,
+    "ci95": [
+     -0.14,
+     2.73
+    ],
+    "wins": 10,
+    "losses": 5
+   },
+   "Numbers and sizes": {
+    "delta_pts": 2.74,
+    "ci95": [
+     -0.09,
+     5.82
+    ],
+    "wins": 7,
+    "losses": 3
+   },
+   "Short (1–2 words)": {
+    "delta_pts": 0.31,
+    "ci95": [
+     -0.64,
+     1.27
+    ],
+    "wins": 7,
+    "losses": 5
+   },
+   "Long (5+ words)": {
+    "delta_pts": 3.42,
+    "ci95": [
+     1.51,
+     5.6
+    ],
+    "wins": 9,
+    "losses": 2
+   },
+   "Attributes (colour, material, size)": {
+    "delta_pts": 2.85,
+    "ci95": [
+     1.46,
+     4.3
+    ],
+    "wins": 20,
+    "losses": 6
+   }
+  }
+ },
+ "alphas": {
+  "bge single-pass": [
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.75
+  ],
+  "ColBERT single-pass": [
+   0.8,
+   0.7,
+   0.8,
+   0.7,
+   0.75
+  ],
+  "three-way (bm25, bge, colbert) per fold": [
+   [
+    0.2,
+    0.4,
+    0.4
+   ],
+   [
+    0.2,
+    0.4,
+    0.4
+   ],
+   [
+    0.1,
+    0.4,
+    0.5
+   ],
+   [
+    0.2,
+    0.4,
+    0.4
+   ],
+   [
+    0.1,
+    0.5,
+    0.4
+   ]
+  ]
+ },
+ "trap": {
+  "ColBERT only": {
+   "queries": 239,
+   "still #1": 74,
+   "out of top 3": 127,
+   "out of top 10": 90
+  },
+  "bge only": {
+   "queries": 239,
+   "still #1": 58,
+   "out of top 3": 148,
+   "out of top 10": 97
+  },
+  "Hybrid BM25 + bge: RRF": {
+   "queries": 239,
+   "still #1": 117,
+   "out of top 3": 86,
+   "out of top 10": 32
+  },
+  "Hybrid BM25 + ColBERT: RRF": {
+   "queries": 239,
+   "still #1": 125,
+   "out of top 3": 75,
+   "out of top 10": 28
+  },
+  "Hybrid BM25 + ColBERT: single-pass": {
+   "queries": 239,
+   "still #1": 104,
+   "out of top 3": 93,
+   "out of top 10": 48
+  }
+ },
+ "exact_recall@100": {
+  "bge": {
+   "BM25": 0.711,
+   "Vector": 0.703,
+   "Union": 0.833
+  },
+  "colbert": {
+   "BM25": 0.711,
+   "Vector": 0.744,
+   "Union": 0.836
+  },
+  "bge-hybrid candidates (union)": 0.833
+ },
+ "top100_overlap_bm25_vs_leg": {
+  "bge": 0.444,
+  "colbert": 0.544
+ },
+ "examples": {
+  "ColBERT much worse than bge": [
+   [
+    "certified international melamine",
+    0.5,
+    0.91
+   ],
+   [
+    "nursery end table",
+    0.53,
+    0.94
+   ],
+   [
+    "3 1/2 inch drawer pull",
+    0.51,
+    0.91
+   ],
+   [
+    "comfortable accent chair",
+    0.2,
+    0.57
+   ],
+   [
+    "nectar queen mattress",
+    0.57,
+    0.93
+   ],
+   [
+    "wall design shelf",
+    0.5,
+    0.85
+   ],
+   [
+    "rose gold lounge",
+    0.23,
+    0.58
+   ],
+   [
+    "full bed with trundle",
+    0.47,
+    0.79
+   ],
+   [
+    "chabely 5 draw chest",
+    0.53,
+    0.85
+   ],
+   [
+    "bedroom wall decor floral, multicolored with some teal (prints)",
+    0.15,
+    0.45
+   ],
+   [
+    "super bright lights",
+    0.7,
+    1.0
+   ],
+   [
+    "boho bed frame",
+    0.39,
+    0.68
+   ]
+  ],
+  "ColBERT much better than bge": [
+   [
+    "front porch furniture sets",
+    0.6,
+    0.26
+   ],
+   [
+    "oriental vanity",
+    1.0,
+    0.63
+   ],
+   [
+    "town & country living curtains",
+    0.78,
+    0.41
+   ],
+   [
+    "medium size chandelier",
+    0.47,
+    0.1
+   ],
+   [
+    "low profile loveseat recliner",
+    0.88,
+    0.5
+   ],
+   [
+    "outdoor sectional doning",
+    0.65,
+    0.25
+   ],
+   [
+    "3/4 size mattress",
+    0.59,
+    0.15
+   ],
+   [
+    "trinaic towel rod",
+    0.46,
+    0.0
+   ],
+   [
+    "carpet 5x6",
+    0.86,
+    0.37
+   ],
+   [
+    "barstool patio sets",
+    0.76,
+    0.24
+   ],
+   [
+    "french molding",
+    0.89,
+    0.32
+   ],
+   [
+    "dark gray dresser",
+    0.72,
+    0.08
+   ]
+  ],
+  "ColBERT worse than BM25 on named": [
+   [
+    "sunjoy lantern",
+    0.2,
+    0.69
+   ],
+   [
+    "pictures to hang over fireplace",
+    0.2,
+    0.47
+   ],
+   [
+    "croscill ashton",
+    0.64,
+    0.89
+   ],
+   [
+    "marlon tufted queen bed",
+    0.78,
+    1.0
+   ],
+   [
+    "grantola wall mirror",
+    0.75,
+    0.95
+   ],
+   [
+    "pull out sleeper loveseat",
+    0.23,
+    0.38
+   ],
+   [
+    "ines shag rug w003096809",
+    0.9,
+    1.0
+   ],
+   [
+    "bar stool with backrest",
+    0.64,
+    0.74
+   ],
+   [
+    "multi color rug",
+    0.91,
+    1.0
+   ],
+   [
+    "70s inspired furniture",
+    0.07,
+    0.16
+   ],
+   [
+    "verden callan",
+    0.85,
+    0.93
+   ],
+   [
+    "indoor multi tiered plant stand",
+    0.74,
+    0.79
+   ]
+  ]
+ }
+}

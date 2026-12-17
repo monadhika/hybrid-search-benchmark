@@ -1,0 +1,13 @@
+{
+ "model": "lightonai/GTE-ModernColBERT-v1",
+ "dim": 128,
+ "docs": 42994,
+ "doc_tokens_total": 4775562,
+ "doc_tokens_mean": 111.1,
+ "doc_tokens_p95": 229,
+ "index_fp16_mb": 1165.9,
+ "single_vector_768_fp16_mb": 63.0,
+ "encode_docs_s": 372.8,
+ "exhaustive_score_s": 43.2,
+ "device": "mps"
+}
